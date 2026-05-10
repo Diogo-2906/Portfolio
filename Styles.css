@@ -1,0 +1,1243 @@
+/* ============================================================
+   RESET GLOBAL
+   Remove margens e paddings padrão do navegador em todos os elementos.
+   box-sizing: border-box faz o padding não aumentar o tamanho dos elementos.
+============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   VARIÁVEIS DE COR (TEMA)
+   Centralizadas aqui para facilitar alterações no futuro.
+   Use sempre var(--nome) ao invés de colocar a cor direto.
+============================================================ */
+:root {
+    /* Tons de roxo/vinho (cor principal) */
+    --plum: #381932;
+    --plum-mid: #5a2d4e;
+    --plum-light: #7a3d6a;
+    --plum-pale: #f0e0ea;
+    --plum-ghost: #f7ecf3;
+
+    /* Tons de bege/creme (fundo) */
+    --milk: #FFF3E6;
+    --milk-dark: #f0e0cc;
+
+    /* Neutros */
+    --white: #ffffff;
+    --gray: #7a6472;
+    --gray-l: #a89aa4;
+}
+
+
+/* ============================================================
+   BASE
+   Configurações gerais da página.
+============================================================ */
+html {
+    scroll-behavior: smooth; /* Rolagem suave ao clicar nos links de âncora */
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--milk);
+    color: var(--plum);
+    overflow-x: hidden; /* Evita barra de rolagem horizontal */
+    cursor: none;       /* Esconde o cursor padrão (substituído pelo cursor personalizado) */
+}
+
+
+/* ============================================================
+   CURSOR PERSONALIZADO
+   Dois elementos sobrepostos: ponto pequeno (.cursor) + círculo animado (.cursor-fundo).
+   Ambos são movidos via JavaScript.
+============================================================ */
+
+/* Ponto pequeno — segue o mouse instantaneamente */
+.cursor {
+    width: 12px;
+    height: 12px;
+    background: var(--plum);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* Não interfere nos cliques */
+    z-index: 9999;
+    mix-blend-mode: multiply; /* Mescla com o fundo para efeito visual interessante */
+    transition: transform .08s;
+}
+
+/* Círculo maior — segue com leve atraso (efeito suave) */
+.cursor-fundo {
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--plum-mid);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: width .22s ease, height .22s ease, border-color .22s ease; /* Animação ao passar em elementos */
+}
+
+/* Garante que o cursor personalizado seja usado em todos os elementos interativos */
+a,
+button,
+.aba-filtro,
+.item-tecnologia,
+.cartao-projeto,
+.carta-sobre,
+.link-contato,
+.botao-projetos,
+.botao-contato,
+.botao-enviar,
+.botao-navegacao {
+    cursor: none !important;
+}
+
+
+/* ============================================================
+   NAVEGAÇÃO FIXA
+   Barra no topo que acompanha o scroll.
+   backdrop-filter cria o efeito de vidro fosco.
+============================================================ */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3rem;
+    backdrop-filter: blur(14px);                        /* Efeito vidro fosco */
+    background: rgba(255, 243, 230, .92);               /* Fundo semi-transparente */
+    border-bottom: 1px solid rgba(56, 25, 50, .1);
+}
+
+/* Logo */
+.logo a {
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--plum);
+}
+
+/* Links do menu */
+.links-navegacao {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.links-navegacao a {
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color .2s;
+    position: relative;
+}
+
+/* Linha que aparece embaixo do link ao passar o mouse */
+.links-navegacao a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--plum);
+    transition: width .3s;
+}
+
+.links-navegacao a:hover {
+    color: var(--plum);
+}
+
+.links-navegacao a:hover::after {
+    width: 100%;
+}
+
+/* Botão "Vamos conversar" no canto direito da nav */
+.botao-navegacao {
+    background: var(--plum);
+    color: var(--milk);
+    border: none;
+    padding: .48rem 1.2rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.botao-navegacao:hover {
+    background: var(--plum-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(56, 25, 50, .3);
+}
+
+
+/* ============================================================
+   HERO (SEÇÃO INICIAL)
+   Layout em duas colunas: texto à esquerda, cartão à direita.
+============================================================ */
+#heroi {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 80px; /* Compensa a altura da nav fixa */
+    position: relative;
+    overflow: hidden;
+    background: var(--milk);
+}
+
+/* Lado esquerdo — texto de apresentação */
+.heroi-esq {
+    padding: 4rem 2rem 4rem 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Tag "Disponível para projetos" */
+.tag-heroi {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--plum-ghost);
+    border: 1px solid var(--plum-pale);
+    border-radius: 50px;
+    padding: .32rem .9rem;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--plum);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    animation: aparecerCima .6s ease both;
+}
+
+/* Ponto pulsante dentro da tag */
+.ponto-tag {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--plum);
+    animation: pulsar 1.6s infinite;
+}
+
+/* Nome principal */
+h1.nome {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 4.5vw, 4.2rem); /* Tamanho responsivo */
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: .4rem;
+    color: var(--plum);
+    animation: aparecerCima .7s .1s ease both;
+}
+
+h1.nome span {
+    color: var(--plum-mid);
+    display: block;
+}
+
+/* Subtítulo estilo código */
+.cargo-heroi {
+    font-family: 'Space Mono', monospace;
+    font-size: .9rem;
+    color: var(--gray);
+    margin-bottom: 1.6rem;
+    animation: aparecerCima .7s .2s ease both;
+}
+
+/* Parágrafo de descrição */
+.descricao-heroi {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--gray);
+    max-width: 440px;
+    margin-bottom: 2.2rem;
+    animation: aparecerCima .7s .3s ease both;
+}
+
+/* Grupo de botões */
+.botoes-heroi {
+    display: flex;
+    gap: .9rem;
+    flex-wrap: wrap;
+    animation: aparecerCima .7s .4s ease both;
+}
+
+/* Botão primário (cheio) */
+.botao-projetos {
+    background: var(--plum);
+    color: var(--milk);
+    border: none;
+    padding: .75rem 1.9rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.botao-projetos:hover {
+    background: var(--plum-mid);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(56, 25, 50, .35);
+}
+
+/* Botão secundário (contorno) */
+.botao-contato {
+    background: transparent;
+    border: 2px solid var(--plum);
+    color: var(--plum);
+    padding: .7rem 1.7rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.botao-contato:hover {
+    background: var(--plum);
+    color: var(--milk);
+}
+
+/* Lado direito do hero — cartão flutuante */
+.heroi-dir {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Bolha de fundo animada (forma orgânica) */
+.bolha {
+    width: 480px;
+    height: 480px;
+    background: linear-gradient(135deg, var(--plum-ghost), var(--plum-pale), var(--milk-dark));
+    border-radius: 60% 40% 55% 45%/50% 60% 40% 50%;
+    animation: morfoseBolha 8s ease-in-out infinite;
+    position: absolute;
+}
+
+/* Cartão com foto e estatísticas */
+.cartao-heroi {
+    position: relative;
+    z-index: 2;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 0 1.8rem 1.8rem;
+    margin-top: 80px;
+    box-shadow: 0 20px 55px rgba(56, 25, 50, .18);
+    width: 250px;
+    height: 300px;
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+/* Container da foto */
+.avatar {
+    width: 160px;
+    height: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 0 auto;
+    margin-top: -80px;  /* Sobe para fora do cartão */
+    margin-bottom: .9rem;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top; /* Foca no rosto */
+}
+
+.cartao-heroi h3 {
+    z-index: 3;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: .25rem;
+    color: var(--plum);
+}
+
+.cartao-heroi p {
+    z-index: 3;
+    font-size: .75rem;
+    color: var(--gray);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Linha com as 3 estatísticas (Início / Foco / Vontade) */
+.linha-estatisticas {
+    display: flex;
+    justify-content: space-around;
+}
+
+.estatistica strong {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--plum);
+    display: block;
+    text-align: center;
+}
+
+.estatistica span {
+    font-size: .65rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    text-align: center;
+    display: block;
+}
+
+/* Etiquetas flutuantes (Frontend Dev, React + JS, UI Focus) */
+.etiqueta-flutuante {
+    position: absolute;
+    background: var(--white);
+    border-radius: 12px;
+    padding: .45rem .85rem;
+    font-size: .76rem;
+    font-weight: 600;
+    color: var(--plum);
+    box-shadow: 0 6px 20px rgba(56, 25, 50, .12);
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+/* Posicionamento individual de cada etiqueta */
+.etiqueta1 { top: 22%; right: 6%; animation-delay: -.5s; }
+.etiqueta2 { bottom: 30%; left: 4%; animation-delay: -1.5s; }
+.etiqueta3 { top: 58%; right: 1%; animation-delay: -1s; }
+
+/* Pontinhos coloridos dentro das etiquetas */
+.ponto-b { width: 7px; height: 7px; border-radius: 50%; }
+.verde   { background: #4caf50; }
+.azul    { background: #6c5ce7; }
+.laranja { background: #e17055; }
+
+/* Indicador de scroll no rodapé do hero */
+.dica-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .45rem;
+    color: var(--gray);
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    animation: aparecerCima 1s .9s ease both;
+}
+
+.linha-scroll {
+    width: 1px;
+    height: 38px;
+    background: linear-gradient(var(--plum), transparent);
+    animation: animarScroll 1.6s ease-in-out infinite;
+}
+
+
+/* ============================================================
+   SOBRE MIM
+   Seção com texto, linha do tempo e cards de valores.
+============================================================ */
+#sobre {
+    padding: 6rem 4rem;
+    background: var(--white);
+}
+
+/* Etiqueta de seção (ex: "Quem sou eu", "Portfólio") */
+.etiqueta-secao {
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem;
+    color: var(--plum-mid);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: .7rem;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+/* Linha decorativa antes da etiqueta */
+.etiqueta-secao::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--plum);
+}
+
+/* Título de seção */
+.titulo-secao {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1.4rem;
+    color: var(--plum);
+}
+
+/* Grade de 2 colunas: texto | cards */
+.grade-sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.texto-sobre p {
+    font-size: 1rem;
+    line-height: 1.82;
+    color: var(--gray);
+    margin-bottom: 1rem;
+}
+
+/* --- Linha do tempo --- */
+.linha-do-tempo {
+    margin-top: 2rem;
+}
+
+.etiqueta-timeline {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    color: var(--plum-mid);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.etiqueta-timeline::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--plum);
+}
+
+/* Cada item da linha do tempo (ponto + conteúdo) */
+.item-timeline {
+    display: flex;
+    gap: 1.1rem;
+    margin-bottom: 1.4rem;
+}
+
+.envoltura-ponto-timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Bolinha do ponto */
+.ponto-timeline {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--plum);
+    flex-shrink: 0;
+    margin-top: 4px;
+    box-shadow: 0 0 0 3px var(--plum-ghost);
+}
+
+/* Linha vertical entre os pontos */
+.linha-timeline {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(var(--plum-pale), transparent);
+    margin-top: 4px;
+    min-height: 30px;
+}
+
+.ano-timeline {
+    font-family: 'Space Mono', monospace;
+    font-size: .72rem;
+    color: var(--plum-light);
+    font-weight: 700;
+    margin-bottom: .2rem;
+}
+
+.titulo-timeline {
+    font-size: .95rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+    color: var(--plum);
+}
+
+.desc-timeline {
+    font-size: .84rem;
+    color: var(--gray);
+    line-height: 1.65;
+}
+
+/* Tags de tecnologia dentro da timeline */
+.tags-timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: .5rem;
+}
+
+.tag-timeline {
+    font-size: .68rem;
+    font-weight: 600;
+    padding: .18rem .55rem;
+    border-radius: 50px;
+    background: var(--plum-ghost);
+    color: var(--plum);
+}
+
+/* --- Cards de valores (lado direito da seção Sobre) --- */
+.cartas-sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.carta-sobre {
+    background: var(--milk);
+    border-radius: 18px;
+    padding: 1.4rem;
+    border: 1px solid rgba(56, 25, 50, .1);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.carta-sobre:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(56, 25, 50, .12);
+}
+
+/* Card grande que ocupa as 2 colunas */
+.carta-sobre.full {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--plum-ghost), var(--milk));
+}
+
+.icone-carta {
+    font-size: 1.6rem;
+    margin-bottom: .6rem;
+}
+
+.carta-sobre h4 {
+    font-size: .92rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+    color: var(--plum);
+}
+
+.carta-sobre p {
+    font-size: .82rem;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.numero-grande {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--plum);
+}
+
+
+/* ============================================================
+   PROJETOS
+   Grade de 3 colunas. O projeto destaque ocupa 2 colunas.
+   As cores de fundo (.tp, .tr...) são os gradientes de cada miniatura.
+============================================================ */
+#projetos {
+    padding: 6rem 4rem;
+    background: var(--milk);
+}
+
+/* Cabeçalho com título + botões de filtro */
+.cabecalho-projetos {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+}
+
+/* Grupo de botões de filtro */
+.abas-filtro {
+    display: flex;
+    gap: .45rem;
+}
+
+/* Botão de filtro individual */
+.aba-filtro {
+    padding: .38rem .9rem;
+    border-radius: 50px;
+    border: 1px solid rgba(56, 25, 50, .25);
+    background: transparent;
+    color: var(--gray);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+/* Estado ativo e hover do botão de filtro */
+.aba-filtro.ativo,
+.aba-filtro:hover {
+    background: var(--plum);
+    color: var(--milk);
+    border-color: var(--plum);
+}
+
+/* Grade de projetos */
+.grade-projetos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.4rem;
+}
+
+/* Cartão de projeto */
+.cartao-projeto {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(56, 25, 50, .08);
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+}
+
+.cartao-projeto:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 45px rgba(56, 25, 50, .15);
+}
+
+/* Cartão destaque ocupa 2 colunas */
+.cartao-projeto.destaque {
+    grid-column: span 2;
+}
+
+/* Área de imagem/miniatura do projeto */
+.miniatura-projeto {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Miniatura do destaque é um pouco maior */
+.destaque .miniatura-projeto {
+    height: 200px;
+}
+
+/* Cores de fundo de cada miniatura (um tom diferente por projeto) */
+.tp { background: linear-gradient(135deg, var(--plum-ghost), var(--plum-pale)); }
+.tr { background: linear-gradient(135deg, #ede0ea, #dcc8d8); }
+.tm { background: linear-gradient(135deg, #e8dce8, #d4c0d4); }
+.tc { background: linear-gradient(135deg, var(--milk), var(--milk-dark)); }
+.ts { background: linear-gradient(135deg, #e0e8f0, #c8d8e8); }
+
+/* Etiqueta no canto da miniatura (ex: "Ver projeto", "Em breve") */
+.etiqueta-breve {
+    position: absolute;
+    top: .8rem;
+    right: .8rem;
+    background: rgba(255, 243, 230, .95);
+    border: 1px solid var(--plum-pale);
+    color: var(--plum);
+    font-size: .65rem;
+    font-weight: 700;
+    padding: .22rem .65rem;
+    border-radius: 50px;
+    letter-spacing: .05em;
+    z-index: 2;
+}
+
+/* Área de texto do cartão */
+.corpo-projeto {
+    padding: 1.2rem;
+}
+
+/* Tags de tecnologia (HTML, CSS, JS...) */
+.tags-projeto {
+    display: flex;
+    gap: .35rem;
+    flex-wrap: wrap;
+    margin-bottom: .6rem;
+}
+
+.tag-projeto {
+    font-size: .67rem;
+    font-weight: 600;
+    padding: .18rem .55rem;
+    border-radius: 50px;
+    background: var(--plum-ghost);
+    color: var(--plum);
+}
+
+.corpo-projeto h3 {
+    font-size: .95rem;
+    font-weight: 700;
+    margin-bottom: .35rem;
+    color: var(--plum);
+}
+
+.corpo-projeto p {
+    font-size: .82rem;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: .9rem;
+}
+
+/* Link/texto no rodapé do cartão (ex: "Acessar projeto") */
+.link-projeto {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--plum-mid);
+    font-style: italic;
+}
+
+
+/* ============================================================
+   STACK (TECNOLOGIAS)
+   Grade com ícones e nomes das tecnologias que utilizo.
+============================================================ */
+#tecnologias {
+    padding: 5rem 4rem;
+    background: var(--white);
+}
+
+/* Grade de 6 colunas */
+.grade-tecnologias {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    margin-top: 2.2rem;
+}
+
+/* Cada item da stack */
+.item-tecnologia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    padding: 1.1rem .7rem;
+    border-radius: 15px;
+    background: var(--milk);
+    border: 1px solid rgba(56, 25, 50, .1);
+    transition: all .2s;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--gray);
+    text-align: center;
+}
+
+/* Inverte as cores ao passar o mouse */
+.item-tecnologia:hover {
+    background: var(--plum);
+    color: var(--milk);
+    border-color: var(--plum);
+    transform: translateY(-3px);
+}
+
+.icone-tecnologia {
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+
+/* ============================================================
+   PROCESSO CRIATIVO
+   Seção escura com 4 etapas em grade.
+   A linha decorativa no ::before conecta visualmente os passos.
+============================================================ */
+#processo {
+    padding: 5.5rem 4rem;
+    background: var(--plum); /* Fundo escuro para contraste */
+}
+
+/* Adapta cores dos textos para o fundo escuro */
+#processo .etiqueta-secao { color: rgba(255, 243, 230, .5); }
+#processo .etiqueta-secao::before { background: var(--milk); }
+#processo .titulo-secao { color: var(--milk); }
+
+/* Grade de 4 colunas */
+.etapas-processo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.3rem;
+    margin-top: 2.8rem;
+    position: relative;
+}
+
+/* Linha horizontal decorativa que conecta os passos */
+.etapas-processo::before {
+    content: '';
+    position: absolute;
+    top: 2.3rem;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255, 243, 230, .15), rgba(255, 243, 230, .5), rgba(255, 243, 230, .15));
+    z-index: 0;
+}
+
+/* Card de cada etapa */
+.step {
+    background: rgba(255, 243, 230, .07);
+    border-radius: 18px;
+    padding: 1.6rem 1.3rem;
+    border: 1px solid rgba(255, 243, 230, .1);
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    transition: transform .2s, background .2s;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 243, 230, .13);
+}
+
+/* Número do passo (01, 02...) */
+.snum {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--milk);
+    color: var(--plum);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto .9rem;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .2);
+}
+
+.step h4 {
+    font-size: .88rem;
+    font-weight: 700;
+    margin-bottom: .4rem;
+    color: var(--milk);
+}
+
+.step p {
+    font-size: .78rem;
+    color: rgba(255, 243, 230, .6);
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   CONTATO
+   Seção escura com links sociais à esquerda e formulário à direita.
+   O ::before cria um efeito de luz sutil no canto.
+============================================================ */
+#contato {
+    padding: 6rem 4rem;
+    background: var(--plum);
+    color: var(--milk);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de luz sutil no canto superior direito */
+#contato::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -15%;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(255, 243, 230, .05), transparent 70%);
+    border-radius: 50%;
+}
+
+/* Grade de 2 colunas: links | formulário */
+.grade-contato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Adapta textos para o fundo escuro */
+#contato .etiqueta-secao { color: rgba(255, 243, 230, .45); }
+#contato .etiqueta-secao::before { background: var(--milk); }
+#contato .titulo-secao { color: var(--milk); }
+#contato .sub {
+    color: rgba(255, 243, 230, .6);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+}
+
+/* Lista de links sociais */
+.links-contato {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+}
+
+/* Cada link social (LinkedIn, GitHub...) */
+.link-contato {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: .9rem 1.3rem;
+    border-radius: 15px;
+    background: rgba(255, 243, 230, .06);
+    border: 1px solid rgba(255, 243, 230, .1);
+    text-decoration: none;
+    color: var(--milk);
+    transition: all .2s;
+}
+
+.link-contato:hover {
+    background: rgba(255, 243, 230, .13);
+    border-color: rgba(255, 243, 230, .25);
+    transform: translateX(6px); /* Desloca levemente para a direita */
+}
+
+/* Ícone do link social */
+.icone-link-contato {
+    width: 50px;
+    height: 50px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.link-contato strong {
+    display: block;
+    font-size: .87rem;
+    margin-bottom: .08rem;
+    color: var(--milk);
+}
+
+.link-contato span {
+    font-size: .76rem;
+    color: rgba(255, 243, 230, .45);
+}
+
+/* --- Formulário de contato --- */
+.grupo-formulario {
+    margin-bottom: 1.1rem;
+}
+
+.grupo-formulario label {
+    display: block;
+    font-size: .75rem;
+    font-weight: 600;
+    color: rgba(255, 243, 230, .4);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: .45rem;
+}
+
+/* Inputs e textarea */
+.grupo-formulario input,
+.grupo-formulario textarea {
+    width: 100%;
+    padding: .8rem 1rem;
+    background: rgba(255, 243, 230, .07);
+    border: 1px solid rgba(255, 243, 230, .1);
+    border-radius: 11px;
+    color: var(--milk);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    transition: border-color .2s, background .2s;
+    outline: none;
+    resize: vertical; /* Permite redimensionar só verticalmente */
+}
+
+/* Estado de foco dos campos */
+.grupo-formulario input:focus,
+.grupo-formulario textarea:focus {
+    border-color: rgba(255, 243, 230, .4);
+    background: rgba(255, 243, 230, .1);
+}
+
+/* Texto de placeholder */
+.grupo-formulario input::placeholder,
+.grupo-formulario textarea::placeholder {
+    color: rgba(255, 243, 230, .25);
+}
+
+.grupo-formulario textarea {
+    min-height: 95px;
+}
+
+/* Botão de enviar */
+.botao-enviar {
+    width: 100%;
+    padding: .85rem;
+    border: none;
+    border-radius: 11px;
+    background: var(--milk);
+    color: var(--plum);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+
+.botao-enviar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+    opacity: .9;
+}
+
+
+/* ============================================================
+   RODAPÉ
+============================================================ */
+footer {
+    padding: 1.8rem 4rem;
+    background: var(--plum);
+    border-top: 1px solid rgba(255, 243, 230, .08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.f-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--milk);
+}
+
+footer p {
+    color: rgba(255, 243, 230, .28);
+    font-size: .8rem;
+}
+
+
+/* ============================================================
+   ANIMAÇÕES (@keyframes)
+   Definições das animações usadas em todo o site.
+============================================================ */
+
+/* Elemento aparece subindo de baixo para cima */
+@keyframes desvanecimento-acima {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bolha orgânica muda de forma continuamente */
+@keyframes transformacao-blob {
+    0%, 100% { border-radius: 60% 40% 55% 45%/50% 60% 40% 50%; }
+    33%       { border-radius: 40% 60% 45% 55%/60% 40% 55% 45%; }
+    66%       { border-radius: 55% 45% 60% 40%/45% 55% 50% 50%; }
+}
+
+/* Elemento flutua suavemente para cima e para baixo */
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-11px); }
+}
+
+/* Ponto pulsa (cresce e some) */
+@keyframes pulsar {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%       { transform: scale(1.5); opacity: .4; }
+}
+
+/* Linha do scroll cresce e desaparece */
+@keyframes rolar-pulso {
+    0%   { height: 38px; opacity: 1; }
+    100% { height: 52px; opacity: 0; }
+}
+
+/* Elemento aparece subindo (usado nas seções com scroll) */
+@keyframes revelar {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Estado inicial antes da animação revelar */
+.revelar  { opacity: 0; }
+
+/* Classe aplicada pelo JS quando o elemento entra na tela */
+.revelado { animation: revelar .7s ease both; }
+
+
+/* ============================================================
+   RESPONSIVIDADE (MOBILE)
+   Adaptações para telas menores que 900px.
+============================================================ */
+@media (max-width: 900px) {
+
+    /* Hero vira 1 coluna */
+    #heroi { grid-template-columns: 1fr; }
+    .heroi-dir { height: 340px; }
+
+    /* Nav com menos padding */
+    nav { padding: 1rem 1.5rem; }
+    .links-navegacao { gap: 1rem; }
+
+    /* Seções com menos padding lateral */
+    #sobre,
+    #projetos,
+    #tecnologias,
+    #processo,
+    #contato {
+        padding: 4rem 1.5rem;
+    }
+
+    /* Grades viram 1 coluna */
+    .grade-sobre,
+    .grade-contato { grid-template-columns: 1fr; }
+    .grade-projetos { grid-template-columns: 1fr; }
+    .cartao-projeto.destaque { grid-column: span 1; }
+
+    /* Stack vira 3 colunas */
+    .grade-tecnologias { grid-template-columns: repeat(3, 1fr); }
+
+    /* Processo vira 2 colunas e esconde a linha de conexão */
+    .etapas-processo { grid-template-columns: 1fr 1fr; }
+    .etapas-processo::before { display: none; }
+
+    /* Rodapé centralizado */
+    footer { flex-direction: column; text-align: center; }
+}

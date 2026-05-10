@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio | Diogo Ozeliero</title>
+
+  <!-- Ícone da aba do navegador -->
+  <link rel="icon" href="img/Logo.png" type="image/png">
+
+  <!-- Fontes do Google: Playfair Display (títulos), DM Sans (textos), Space Mono (detalhes) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos do portfólio -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Biblioteca para envio de e-mails pelo formulário de contato -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Ícones de tecnologias (DevIcon) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+  <!-- Ícones gerais (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- ============================================================
+    CURSOR PERSONALIZADO
+    Dois elementos sobrepostos: ponto pequeno (cursor) + círculo animado (cursor-fundo)
+  ============================================================ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-fundo" id="cursor-fundo"></div>
+
+
+  <!-- ============================================================
+    NAVEGAÇÃO FIXA
+    Fica sempre no topo da página. Links levam às seções via âncoras (#).
+  ============================================================ -->
+  <nav>
+    <div class="logo"><a href="#">DHO.</a></div>
+
+    <ul class="links-navegacao">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#tecnologias">Stack</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+
+    <a href="#contato" class="botao-navegacao">Vamos conversar →</a>
+  </nav>
+
+
+  <!-- ============================================================
+    HERO (SEÇÃO INICIAL)
+    Primeira coisa que o visitante vê. Apresentação + cartão flutuante.
+  ============================================================ -->
+  <section id="heroi">
+
+    <!-- Lado esquerdo: texto de apresentação -->
+    <div class="heroi-esq">
+      <div class="tag-heroi"><span class="ponto-tag"></span>Disponível para projetos</div>
+      <h1 class="nome">Diogo<span>Ozeliero.</span></h1>
+      <p class="cargo-heroi">// Desenvolvedor Frontend</p>
+      <p class="descricao-heroi">Apaixonado por criar interfaces modernas, organizadas e funcionais. Transformo ideias em experiências digitais simples, bonitas e eficientes.</p>
+
+      <div class="botoes-heroi">
+        <a href="#projetos" class="botao-projetos">Ver Projetos</a>
+        <a href="#contato" class="botao-contato">Entre em contato</a>
+      </div>
+    </div>
+
+    <!-- Lado direito: cartão com foto + etiquetas flutuantes -->
+    <div class="heroi-dir">
+      <div class="bolha"></div><!-- Bolha de fundo animada -->
+
+      <div class="cartao-heroi">
+        <div class="avatar">
+          <img src="img/Diogo.png" alt="Foto de Diogo Ozeliero">
+        </div>
+        <h3>Diogo Ozeliero</h3>
+        <p>Dev Frontend · Bariri, SP</p>
+        <div class="linha-estatisticas">
+          <div class="estatistica"><strong>2025</strong><span>Início</span></div>
+          <div class="estatistica"><strong>100%</strong><span>Foco</span></div>
+          <div class="estatistica"><strong>∞</strong><span>Vontade</span></div>
+        </div>
+      </div>
+
+      <!-- Etiquetas flutuantes decorativas -->
+      <div class="etiqueta-flutuante etiqueta1"><span class="ponto-b verde"></span>Frontend Dev</div>
+      <div class="etiqueta-flutuante etiqueta2"><span class="ponto-b azul"></span>React + JS</div>
+      <div class="etiqueta-flutuante etiqueta3"><span class="ponto-b laranja"></span>UI Focus</div>
+    </div>
+
+    <!-- Indicador de scroll no rodapé do hero -->
+    <div class="dica-scroll">
+      <span>scroll</span>
+      <div class="linha-scroll"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+    SOBRE MIM
+    Texto de apresentação + linha do tempo + cards de valores.
+  ============================================================ -->
+  <section id="sobre">
+    <div class="grade-sobre">
+
+      <!-- Coluna esquerda: texto + linha do tempo -->
+      <div class="texto-sobre revelar">
+        <div class="etiqueta-secao">Quem sou eu</div>
+        <h2 class="titulo-secao">Código com alma,<br>design com propósito.</h2>
+        <p>Sou desenvolvedor com foco em frontend, apaixonado por criar interfaces modernas, organizadas e funcionais.</p>
+        <p>Gosto de transformar ideias em experiências digitais simples, bonitas e eficientes — sempre buscando evoluir e aprender mais a cada projeto.</p>
+
+        <!-- Linha do tempo da jornada -->
+        <div class="linha-do-tempo">
+          <div class="etiqueta-timeline">Minha jornada</div>
+
+          <!-- Item 1: Formação -->
+          <div class="item-timeline">
+            <div class="envoltura-ponto-timeline">
+              <div class="ponto-timeline"></div>
+              <div class="linha-timeline"></div>
+            </div>
+            <div class="conteudo-timeline">
+              <div class="ano-timeline">2025 — 2026</div>
+              <div class="titulo-timeline">Formação em Desenvolvimento de Sistemas</div>
+              <div class="desc-timeline">Formação voltada para desenvolvimento de sistemas, com foco em lógica, criação de aplicações e boas práticas de código.</div>
+              <div class="tags-timeline">
+                <span class="tag-timeline">HTML</span>
+                <span class="tag-timeline">CSS</span>
+                <span class="tag-timeline">JavaScript</span>
+                <span class="tag-timeline">C#</span>
+                <span class="tag-timeline">React</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Presente -->
+          <div class="item-timeline">
+            <div class="envoltura-ponto-timeline">
+              <div class="ponto-timeline"></div>
+            </div>
+            <div class="conteudo-timeline">
+              <div class="ano-timeline">Agora</div>
+              <div class="titulo-timeline">Construindo o futuro</div>
+              <div class="desc-timeline">Desenvolvendo projetos, aprendendo todos os dias e buscando minha primeira oportunidade profissional.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coluna direita: cards de valores -->
+      <div class="cartas-sobre revelar">
+        <div class="carta-sobre full">
+          <div class="numero-grande">2025</div>
+          <h4>Início da jornada como dev</h4>
+          <p>Determinado a construir uma carreira sólida no desenvolvimento web, com foco em interfaces que encantam.</p>
+        </div>
+        <div class="carta-sobre">
+          <div class="icone-carta">🎨</div>
+          <h4>Design First</h4>
+          <p>Interface que conversa com o usuário.</p>
+        </div>
+        <div class="carta-sobre">
+          <div class="icone-carta">⚡</div>
+          <h4>Aprendizado</h4>
+          <p>Evoluindo a cada projeto.</p>
+        </div>
+        <div class="carta-sobre">
+          <div class="icone-carta">🧩</div>
+          <h4>Organização</h4>
+          <p>Código limpo e bem estruturado.</p>
+        </div>
+        <div class="carta-sobre">
+          <div class="icone-carta">💡</div>
+          <h4>Criatividade</h4>
+          <p>Soluções simples e eficientes.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    PROJETOS
+    Grade de projetos com filtro por categoria (frontend / fullstack).
+    Cada cartão tem data-cat (categoria) e data-link (URL do projeto).
+    O clique no cartão abre o link em nova aba (via script.js).
+  ============================================================ -->
+  <section id="projetos">
+
+    <!-- Cabeçalho com título e botões de filtro -->
+    <div class="cabecalho-projetos revelar">
+      <div>
+        <div class="etiqueta-secao">Portfólio</div>
+        <h2 class="titulo-secao">Projetos em destaque</h2>
+      </div>
+      <div class="abas-filtro">
+        <button class="aba-filtro ativo" onclick="filtrarProjetos('todos', this)">Todos</button>
+        <button class="aba-filtro" onclick="filtrarProjetos('frontend', this)">Frontend</button>
+        <button class="aba-filtro" onclick="filtrarProjetos('fullstack', this)">Full Stack</button>
+      </div>
+    </div>
+
+    <!-- Grade de projetos -->
+    <div class="grade-projetos revelar" id="grade-projetos">
+
+      <!-- Projeto 1: Destaque (ocupa 2 colunas) — com imagem e link -->
+      <div class="cartao-projeto destaque" data-cat="frontend" data-link="https://visualizer-musicspog.vercel.app/">
+        <div class="miniatura-projeto tp" style="background-image: url('img/Music.png'); background-size: cover; background-position: center;">
+          <span class="etiqueta-breve">Ver projeto</span>
+        </div>
+        <div class="corpo-projeto">
+          <div class="tags-projeto">
+            <span class="tag-projeto">HTML</span>
+            <span class="tag-projeto">CSS</span>
+            <span class="tag-projeto">JavaScript</span>
+            <span class="tag-projeto">Frontend</span>
+          </div>
+          <h3>Primeiro Projeto Web</h3>
+          <p>Visualizador musical interativo que transforma áudio em animações dinâmicas e imersivas em tempo real, unindo design moderno e experiência audiovisual.</p>
+          <span class="link-projeto">Acessar projeto</span>
+        </div>
+      </div>
+
+      <!-- Projeto 2: Em breve -->
+      <div class="cartao-projeto" data-cat="frontend">
+        <div class="miniatura-projeto tr"><span class="etiqueta-breve">Em breve</span></div>
+        <div class="corpo-projeto">
+          <div class="tags-projeto">
+            <span class="tag-projeto">React</span>
+            <span class="tag-projeto">CSS</span>
+            <span class="tag-projeto">Frontend</span>
+          </div>
+          <h3>Projeto React</h3>
+          <p>Futuro projeto construído com React. Interface moderna, componentizada e responsiva.</p>
+          <span class="link-projeto">✨ Chegando em breve...</span>
+        </div>
+      </div>
+
+      <!-- Projeto 3: Em breve -->
+      <div class="cartao-projeto" data-cat="fullstack">
+        <div class="miniatura-projeto tm"><span class="etiqueta-breve">Em breve</span></div>
+        <div class="corpo-projeto">
+          <div class="tags-projeto">
+            <span class="tag-projeto">C#</span>
+            <span class="tag-projeto">JavaScript</span>
+            <span class="tag-projeto">Full Stack</span>
+          </div>
+          <h3>Projeto Full Stack</h3>
+          <p>Sistema completo com frontend e backend integrados, utilizando as tecnologias da formação.</p>
+          <span class="link-projeto">✨ Chegando em breve...</span>
+        </div>
+      </div>
+
+      <!-- Projeto 4: Em breve -->
+      <div class="cartao-projeto" data-cat="frontend">
+        <div class="miniatura-projeto tc"><span class="etiqueta-breve">Em breve</span></div>
+        <div class="corpo-projeto">
+          <div class="tags-projeto">
+            <span class="tag-projeto">HTML</span>
+            <span class="tag-projeto">CSS</span>
+            <span class="tag-projeto">Frontend</span>
+          </div>
+          <h3>Layout Responsivo</h3>
+          <p>Projeto focado em responsividade e boas práticas de CSS — mobile first, pixels perfeitos.</p>
+          <span class="link-projeto">✨ Chegando em breve...</span>
+        </div>
+      </div>
+
+      <!-- Projeto 5: Em breve -->
+      <div class="cartao-projeto" data-cat="fullstack">
+        <div class="miniatura-projeto ts"><span class="etiqueta-breve">Em breve</span></div>
+        <div class="corpo-projeto">
+          <div class="tags-projeto">
+            <span class="tag-projeto">React</span>
+            <span class="tag-projeto">C#</span>
+            <span class="tag-projeto">Full Stack</span>
+          </div>
+          <h3>Aplicação Web</h3>
+          <p>Aplicação web completa com autenticação, CRUD e interface amigável ao usuário.</p>
+          <span class="link-projeto">✨ Chegando em breve...</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    STACK (TECNOLOGIAS)
+    Grade com as tecnologias e ferramentas que utilizo.
+  ============================================================ -->
+  <section id="tecnologias">
+    <div class="etiqueta-secao revelar">Ferramentas</div>
+    <h2 class="titulo-secao revelar">Minha Stack</h2>
+
+    <div class="grade-tecnologias revelar">
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="devicon-html5-plain"></i></span>HTML5</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="devicon-css3-plain"></i></span>CSS3</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="devicon-javascript-plain"></i></span>JavaScript</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="devicon-react-original"></i></span>React</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="devicon-csharp-plain"></i></span>C#</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="devicon-github-original"></i></span>GitHub</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="fa-solid fa-mobile-alt"></i></span>Responsivo</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="fa-solid fa-pen-ruler"></i></span>UI/UX</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="fa-solid fa-puzzle-piece"></i></span>Componentes</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="fa-solid fa-wand-magic-sparkles"></i></span>Animações</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="fa-solid fa-code"></i></span>Clean Code</div>
+      <div class="item-tecnologia"><span class="icone-tecnologia"><i class="fa-solid fa-gauge-high"></i></span>Performance</div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    PROCESSO CRIATIVO
+    4 etapas que descrevem como eu trabalho em cada projeto.
+  ============================================================ -->
+  <section id="processo">
+    <div class="etiqueta-secao revelar">Como trabalho</div>
+    <h2 class="titulo-secao revelar">Processo criativo</h2>
+
+    <div class="etapas-processo revelar">
+      <div class="step">
+        <div class="snum">01</div>
+        <h4>Entender</h4>
+        <p>Compreendo o problema e o objetivo antes de qualquer linha de código.</p>
+      </div>
+      <div class="step">
+        <div class="snum">02</div>
+        <h4>Planejar</h4>
+        <p>Defino a estrutura, layout e fluxo para garantir uma base sólida.</p>
+      </div>
+      <div class="step">
+        <div class="snum">03</div>
+        <h4>Desenvolver</h4>
+        <p>Código organizado, limpo e semântico. Sempre pensando na experiência do usuário.</p>
+      </div>
+      <div class="step">
+        <div class="snum">04</div>
+        <h4>Refinar</h4>
+        <p>Ajustes finais, responsividade e atenção aos detalhes que fazem a diferença.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    CONTATO
+    Links para redes sociais + formulário de envio de mensagem via EmailJS.
+  ============================================================ -->
+  <section id="contato">
+    <div class="grade-contato">
+
+      <!-- Coluna esquerda: redes sociais -->
+      <div>
+        <div class="etiqueta-secao">Contato</div>
+        <h2 class="titulo-secao">Vamos criar algo<br>incrível juntos?</h2>
+        <p class="sub">Estou sempre aberto a novas oportunidades, projetos e colaborações. Me conta sua ideia!</p>
+
+        <div class="links-contato">
+          <a href="https://www.linkedin.com/in/diogo-ozeliero-63b6633b5" target="_blank" class="link-contato">
+            <div class="icone-link-contato"><i class="fa-brands fa-linkedin-in"></i></div>
+            <div><strong>LinkedIn</strong><span>Diogo Ozeliero</span></div>
+          </a>
+          <a href="https://github.com/Diogo-2906" target="_blank" class="link-contato">
+            <div class="icone-link-contato"><i class="fa-brands fa-github"></i></div>
+            <div><strong>GitHub</strong><span>github.com/Diogo-2906</span></div>
+          </a>
+          <a href="https://wa.me/5514991320960" target="_blank" class="link-contato">
+            <div class="icone-link-contato"><i class="fa-brands fa-whatsapp"></i></div>
+            <div><strong>WhatsApp</strong><span>(14) 99132-0960</span></div>
+          </a>
+          <a href="https://www.instagram.com/di_ogooh/" target="_blank" class="link-contato">
+            <div class="icone-link-contato"><i class="fa-brands fa-instagram"></i></div>
+            <div><strong>Instagram</strong><span>di_ogooh</span></div>
+          </a>
+          <a href="https://discord.com/users/670832851750617098" target="_blank" class="link-contato">
+            <div class="icone-link-contato"><i class="fa-brands fa-discord"></i></div>
+            <div><strong>Discord</strong><span>dogun2906</span></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Coluna direita: formulário de contato -->
+      <div>
+        <div class="grupo-formulario">
+          <label>Seu nome</label>
+          <input type="text" id="nome" placeholder="Como posso te chamar?">
+        </div>
+        <div class="grupo-formulario">
+          <label>E-mail</label>
+          <input type="email" id="email" placeholder="seu@email.com">
+        </div>
+        <div class="grupo-formulario">
+          <label>Mensagem</label>
+          <textarea id="mensagem" placeholder="Me conta um pouco sobre o que você precisa..."></textarea>
+        </div>
+        <button class="botao-enviar" onclick="enviarMensagem(this)">Enviar mensagem ✨</button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    RODAPÉ
+  ============================================================ -->
+  <footer>
+    <span class="f-logo">Diogo Ozeliero</span>
+    <p>© 2025 · Feito com dedicação</p>
+    <p>Bariri, São Paulo — Brasil</p>
+  </footer>
+
+
+  <!-- Script principal (deve ficar no final do body para o HTML já estar carregado) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
