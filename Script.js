@@ -149,7 +149,7 @@ function enviarMensagem(btn) {
 
             // Restaura o botão após 3 segundos
             setTimeout(() => {
-                btn.textContent = 'Enviar mensagem ✨';
+                btn.textContent = 'Enviar mensagem ';
                 btn.style.color = 'var(--plum)';
                 btn.disabled = false;
             }, 3000);
@@ -160,7 +160,7 @@ function enviarMensagem(btn) {
             btn.style.color = '#c0392b';
 
             setTimeout(() => {
-                btn.textContent = 'Enviar mensagem ✨';
+                btn.textContent = 'Enviar mensagem ';
                 btn.style.color = 'var(--plum)';
                 btn.disabled = false;
             }, 3000);
